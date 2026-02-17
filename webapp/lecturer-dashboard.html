@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lecturer Dashboard - Smart Attendance System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header dashboard-header">
+      <div class="logo">
+        <span class="logo-text">📚 Smart Attendance</span>
+      </div>
+      <nav class="nav">
+        <ul>
+          <li><a href="#" class="active">Dashboard</a></li>
+          <li><a href="#" id="create-module-btn">Create Module</a></li>
+          <li><a href="index.html" id="logout-btn">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main dashboard-main">
+      <div class="dashboard-header">
+        <h1>Lecturer Dashboard</h1>
+        <p id="welcome-message">Welcome, Lecturer</p>
+      </div>
+      
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-card-inner">
+            <h3>Modules</h3>
+            <div class="stat-value" id="modules-count">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-inner">
+            <h3>Total Students</h3>
+            <div class="stat-value" id="students-count">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-inner">
+            <h3>Total Sessions</h3>
+            <div class="stat-value" id="total-sessions">0</div>
+          </div>
+        </div>
+      </div>
+      
+      <section class="dashboard-section">
+        <div class="section-header">
+          <h2>My Modules</h2>
+        </div>
+        <div class="modules-grid" id="modules-container">
+          <div class="empty-state" id="no-modules">
+            <p>You haven't created any modules yet.</p>
+            <button id="empty-create-btn" class="btn btn-primary">Create a Module</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Create Module Modal -->
+    <div class="modal" id="create-module-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Create a New Module</h2>
+          <button class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <form id="create-module-form">
+            <div class="form-group">
+              <label for="module-name">Module Name</label>
+              <input type="text" id="module-name" placeholder="e.g. Introduction to Computer Science" required>
+            </div>
+            <div class="form-group">
+              <label for="module-year">Academic Year</label>
+              <input type="text" id="module-year" placeholder="e.g. 2024/2025" required>
+            </div>
+            <div class="form-group">
+              <label for="module-max">Max Students</label>
+              <input type="number" id="module-max" placeholder="e.g. 50" min="1" required>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">Create Module</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Module Invitation Code Modal -->
+    <div class="modal" id="invite-code-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>📋 Module Invitation Code</h2>
+          <button class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div style="text-align: center;">
+            <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Share this code with students to enroll in your module:</p>
+            <div style="background: linear-gradient(135deg, rgba(0, 204, 255, 0.1), rgba(0, 153, 204, 0.1)); padding: 1.5rem; border-radius: 8px; border: 2px solid var(--accent-color); margin-bottom: 1.5rem;">
+              <div style="font-family: 'Courier New', monospace; font-weight: bold; font-size: 1.8rem; color: var(--accent-light); margin-bottom: 1rem; letter-spacing: 3px;" id="modal-invite-code">LOADING...</div>
+              <button type="button" class="btn btn-primary" onclick="copyInviteCode()" style="width: 100%;">📋 Copy Code</button>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">This code never expires.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Generate Session Code Modal -->
+    <div class="modal" id="generate-session-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>🎯 Generate Session Code</h2>
+          <button class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Create a time-limited session code for students to sign attendance:</p>
+          <form id="generate-session-form">
+            <input type="hidden" id="session-module-id">
+            <div class="form-group">
+              <label for="session-duration">Session Duration (minutes)</label>
+              <select id="session-duration" required>
+                <option value="1">1 minute</option>
+                <option value="5">5 minutes</option>
+                <option value="10">10 minutes</option>
+                <option value="15" selected>15 minutes</option>
+                <option value="30">30 minutes</option>
+                <option value="60">60 minutes</option>
+                <option value="90">90 minutes</option>
+                <option value="120">2 hours</option>
+              </select>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary">🎯 Generate Code</button>
+            </div>
+          </form>
+          <div id="session-code-display" style="display: none; text-align: center; margin-top: 2rem;">
+            <p style="color: var(--success-color); font-weight: 600; margin-bottom: 1rem;">✓ Session Code Generated!</p>
+            <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(56, 142, 60, 0.1)); padding: 2rem; border-radius: 8px; border: 2px solid var(--success-color); margin-bottom: 1.5rem;">
+              <div style="font-family: 'Courier New', monospace; font-weight: bold; font-size: 2.5rem; color: var(--success-color); margin-bottom: 1rem; letter-spacing: 4px;" id="generated-session-code">CODE</div>
+              <p style="margin: 0.5rem 0; color: var(--text-muted);">Valid for: <span id="session-valid-duration"></span></p>
+              <p style="margin: 0.5rem 0; color: var(--text-muted);">Expires at: <span id="session-expires-at"></span></p>
+              <button type="button" class="btn btn-success" onclick="copySessionCode()" style="width: 100%; margin-top: 1rem;">📋 Copy Session Code</button>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Students must use this code within the time limit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p>&copy; 2025 Smart Attendance System. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="scripts.js"></script>
+  <script>
+    let currentModuleForSession = null;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const token = sessionStorage.getItem('token');
+      const userType = sessionStorage.getItem('userType');
+      
+      if (!token || userType !== 'lecturer') {
+        window.location.href = 'lecturer-login.html';
+        return;
+      }
+      
+      loadProfile();
+      loadModules();
+      
+      // Modal handlers
+      const createModuleBtn = document.getElementById('create-module-btn');
+      const emptyCreateBtn = document.getElementById('empty-create-btn');
+      const createModuleModal = document.getElementById('create-module-modal');
+      const inviteCodeModal = document.getElementById('invite-code-modal');
+      const generateSessionModal = document.getElementById('generate-session-modal');
+      
+      createModuleBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        createModuleModal.style.display = 'block';
+      });
+      
+      emptyCreateBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        createModuleModal.style.display = 'block';
+      });
+      
+      document.querySelectorAll('.close-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.target.closest('.modal').style.display = 'none';
+        });
+      });
+      
+      window.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal')) {
+          e.target.style.display = 'none';
+        }
+      });
+      
+      // Create module form
+      document.getElementById('create-module-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await createModule();
+      });
+      
+      // Generate session form
+      document.getElementById('generate-session-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await generateSessionCode();
+      });
+      
+      // Logout - clear session and redirect
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        sessionStorage.clear();
+        localStorage.clear();
+        window.location.href = 'index.html';
+      });
+    });
+    
+    async function loadProfile() {
+      const token = sessionStorage.getItem('token');
+      try {
+        const response = await fetch('http://localhost:3000/api/lecturer/profile', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        if (data.username) {
+          document.getElementById('welcome-message').textContent = `Welcome, ${data.username}`;
+        }
+      } catch (error) {
+        console.error('Error loading profile:', error);
+      }
+    }
+    
+    async function loadModules() {
+      const token = sessionStorage.getItem('token');
+      try {
+        const response = await fetch('http://localhost:3000/api/lecturer/modules', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        const modules = data.modules || [];
+        
+        const modulesContainer = document.getElementById('modules-container');
+        const noModules = document.getElementById('no-modules');
+        
+        if (modules.length === 0) {
+          modulesContainer.innerHTML = '';
+          modulesContainer.appendChild(noModules);
+          noModules.style.display = 'block';
+          document.getElementById('modules-count').textContent = '0';
+          document.getElementById('students-count').textContent = '0';
+          document.getElementById('total-sessions').textContent = '0';
+          return;
+        }
+        
+        noModules.style.display = 'none';
+        document.getElementById('modules-count').textContent = modules.length;
+        
+        let totalStudents = 0;
+        let totalSessions = 0;
+        modules.forEach(module => {
+          totalStudents += module.current_students || 0;
+          totalSessions += module.session_count || 0;
+        });
+        
+        document.getElementById('students-count').textContent = totalStudents;
+        document.getElementById('total-sessions').textContent = totalSessions;
+        
+        modulesContainer.innerHTML = modules.map(module => `
+          <div class="module-card">
+            <div class="module-card-header">
+              <h3>${module.module_name}</h3>
+              <span class="module-code">${module.academic_year}</span>
+            </div>
+            <div class="module-card-body">
+              <p><strong>Students:</strong> ${module.current_students || 0} / ${module.max_students}</p>
+              <p><strong>Sessions:</strong> ${module.session_count || 0}</p>
+              <div class="module-card-actions">
+                <button class="btn btn-primary generate-session-btn" data-module-id="${module.id}">🎯 Generate Session</button>
+                <button class="btn btn-secondary view-details-btn" data-module-id="${module.id}">📊 View Details</button>
+                <button class="btn btn-info show-invite-btn" data-module-id="${module.id}" data-invite-code="${module.invite_code}">📋 Invite Code</button>
+              </div>
+            </div>
+          </div>
+        `).join('');
+        
+        // Attach event listeners
+        document.querySelectorAll('.view-details-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const moduleId = e.target.dataset.moduleId;
+            window.location.href = `module-detail.html?id=${moduleId}`;
+          });
+        });
+        
+        document.querySelectorAll('.show-invite-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const inviteCode = e.target.dataset.inviteCode;
+            document.getElementById('modal-invite-code').textContent = inviteCode;
+            document.getElementById('invite-code-modal').style.display = 'block';
+          });
+        });
+        
+        document.querySelectorAll('.generate-session-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const moduleId = e.target.dataset.moduleId;
+            currentModuleForSession = moduleId;
+            document.getElementById('session-module-id').value = moduleId;
+            document.getElementById('session-code-display').style.display = 'none';
+            document.getElementById('generate-session-form').style.display = 'block';
+            document.getElementById('generate-session-modal').style.display = 'block';
+          });
+        });
+        
+      } catch (error) {
+        showAlert('Failed to load modules', 'error');
+        console.error('Error:', error);
+      }
+    }
+    
+    async function createModule() {
+      const token = sessionStorage.getItem('token');
+      const data = {
+        module_name: document.getElementById('module-name').value,
+        academic_year: document.getElementById('module-year').value,
+        max_students: document.getElementById('module-max').value
+      };
+      
+      try {
+        const response = await fetch('http://localhost:3000/api/module/create', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          showAlert('Module created successfully!', 'success');
+          document.getElementById('create-module-modal').style.display = 'none';
+          document.getElementById('create-module-form').reset();
+          // Reload modules to show the new one immediately
+          await loadModules();
+        } else {
+          showAlert(result.message || 'Failed to create module', 'error');
+        }
+      } catch (error) {
+        showAlert('Failed to create module', 'error');
+        console.error('Error:', error);
+      }
+    }
+    
+    async function generateSessionCode() {
+      const token = sessionStorage.getItem('token');
+      const moduleId = document.getElementById('session-module-id').value;
+      const duration = document.getElementById('session-duration').value;
+      
+      console.log('Generating session code for module:', moduleId, 'duration:', duration);
+      
+      const data = {
+        module_id: moduleId,
+        duration_minutes: duration
+      };
+      
+      try {
+        const response = await fetch('http://localhost:3000/api/session/generate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(data)
+        });
+        
+        const result = await response.json();
+        console.log('Session generation response:', result);
+        
+        if (response.ok && result.session) {
+          console.log('Session code:', result.session.session_code);
+          
+          // Update the display elements
+          const codeElement = document.getElementById('generated-session-code');
+          const durationElement = document.getElementById('session-valid-duration');
+          const expiresElement = document.getElementById('session-expires-at');
+          const formElement = document.getElementById('generate-session-form');
+          const displayElement = document.getElementById('session-code-display');
+          
+          codeElement.textContent = result.session.session_code;
+          durationElement.textContent = result.session.duration_minutes + ' minutes';
+          expiresElement.textContent = new Date(result.session.expires_at.replace(' ', 'T')).toLocaleString();
+          
+          formElement.style.display = 'none';
+          displayElement.style.display = 'block';
+          
+          showAlert('Session code generated successfully!', 'success');
+        } else {
+          console.error('Session generation failed:', result);
+          showAlert(result.message || 'Failed to generate session code', 'error');
+        }
+      } catch (error) {
+        console.error('Error generating session code:', error);
+        showAlert('Failed to generate session code: ' + error.message, 'error');
+      }
+    }
+    
+    function copyInviteCode() {
+      const code = document.getElementById('modal-invite-code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        showAlert('Invite code copied!', 'success');
+      }).catch(() => {
+        showAlert('Failed to copy code', 'error');
+      });
+    }
+    
+    function copySessionCode() {
+      const code = document.getElementById('generated-session-code').textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        showAlert('Session code copied!', 'success');
+      }).catch(() => {
+        showAlert('Failed to copy code', 'error');
+      });
+    }
+  </script>
+</body>
+</html>

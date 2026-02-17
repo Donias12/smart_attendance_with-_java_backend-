@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard - Smart Attendance System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header dashboard-header">
+      <div class="logo">
+        <span class="logo-text">📚 Smart Attendance</span>
+      </div>
+      <nav class="nav">
+        <ul>
+          <li><a href="#" class="active">Dashboard</a></li>
+          <li><a href="#" id="join-module-btn">Join Module</a></li>
+          <li><a href="#" id="sign-attendance-btn">✍️ Sign Attendance</a></li>
+          <li><a href="index.html" id="logout-btn">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main dashboard-main">
+      <div class="dashboard-header">
+        <h1>Student Dashboard</h1>
+        <p id="welcome-message">Welcome, Student</p>
+      </div>
+      
+      <div class="dashboard-stats">
+        <div class="stat-card">
+          <div class="stat-card-inner">
+            <h3>Modules</h3>
+            <div class="stat-value" id="modules-count">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-inner">
+            <h3>Total Sessions</h3>
+            <div class="stat-value" id="total-sessions">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-inner">
+            <h3>Attended</h3>
+            <div class="stat-value" id="attended-sessions">0</div>
+          </div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-inner">
+            <h3>Attendance Rate</h3>
+            <div class="stat-value" id="attendance-rate">0%</div>
+          </div>
+        </div>
+      </div>
+      
+      <section class="dashboard-section">
+        <div class="section-header">
+          <h2>My Modules</h2>
+        </div>
+        <div class="modules-grid" id="modules-container">
+          <div class="empty-state">
+            <p>You haven't joined any modules yet.</p>
+            <button class="btn btn-primary" onclick="document.getElementById('join-module-btn').click()">Join a Module</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Join Module Modal -->
+    <div class="modal" id="join-module-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>📚 Join Module</h2>
+          <button class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Enter the invitation code provided by your lecturer:</p>
+          <form id="join-module-form">
+            <div class="form-group">
+              <label for="invite-code-input">Module Invitation Code</label>
+              <input 
+                type="text" 
+                id="invite-code-input" 
+                placeholder="e.g. ABC123XYZ" 
+                required 
+                style="text-transform: uppercase; font-family: 'Courier New', monospace; font-size: 1.2rem; letter-spacing: 2px; text-align: center;"
+              >
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">📚 Join Module</button>
+            </div>
+          </form>
+          <div id="join-success" style="display: none; text-align: center; margin-top: 2rem;">
+            <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(56, 142, 60, 0.1)); padding: 2rem; border-radius: 8px; border: 2px solid var(--success-color);">
+              <p style="font-size: 3rem; margin: 0;">✓</p>
+              <p style="color: var(--success-color); font-weight: 600; font-size: 1.2rem; margin: 1rem 0;">Successfully Joined Module!</p>
+              <p style="color: var(--text-muted); margin: 0;" id="joined-module-name">Module Name</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign Attendance Modal -->
+    <div class="modal" id="sign-attendance-modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>✍️ Sign Attendance</h2>
+          <button class="close-btn">&times;</button>
+        </div>
+        <div class="modal-body">
+          <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Enter the session code provided by your lecturer:</p>
+          <form id="sign-attendance-form">
+            <div class="form-group">
+              <label for="session-code-input">Session Code</label>
+              <input 
+                type="text" 
+                id="session-code-input" 
+                placeholder="e.g. ABC123" 
+                required 
+                style="text-transform: uppercase; font-family: 'Courier New', monospace; font-size: 1.2rem; letter-spacing: 2px; text-align: center;"
+              >
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" style="width: 100%;">✍️ Sign Attendance</button>
+            </div>
+          </form>
+          <div id="attendance-success" style="display: none; text-align: center; margin-top: 2rem;">
+            <div style="background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(56, 142, 60, 0.1)); padding: 2rem; border-radius: 8px; border: 2px solid var(--success-color);">
+              <p style="font-size: 3rem; margin: 0;">✓</p>
+              <p style="color: var(--success-color); font-weight: 600; font-size: 1.2rem; margin: 1rem 0;">Attendance Signed Successfully!</p>
+              <p style="color: var(--text-muted); margin: 0;">Your attendance has been recorded.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p>&copy; 2025 Smart Attendance System. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="scripts.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const token = sessionStorage.getItem('token');
+      const userType = sessionStorage.getItem('userType');
+      
+      if (!token || userType !== 'student') {
+        window.location.href = 'student-login.html';
+        return;
+      }
+      
+      loadProfile();
+      loadModules();
+      loadStats();
+      
+      // Join module button
+      document.getElementById('join-module-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('join-module-form').style.display = 'block';
+        document.getElementById('join-success').style.display = 'none';
+        document.getElementById('invite-code-input').value = '';
+        document.getElementById('join-module-modal').style.display = 'block';
+      });
+      
+      // Sign attendance button
+      document.getElementById('sign-attendance-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        document.getElementById('sign-attendance-form').style.display = 'block';
+        document.getElementById('attendance-success').style.display = 'none';
+        document.getElementById('session-code-input').value = '';
+        document.getElementById('sign-attendance-modal').style.display = 'block';
+      });
+      
+      // Close modals
+      document.querySelectorAll('.close-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.target.closest('.modal').style.display = 'none';
+        });
+      });
+      
+      window.addEventListener('click', (e) => {
+        if (e.target.classList.contains('modal')) {
+          e.target.style.display = 'none';
+        }
+      });
+      
+      // Join module form
+      document.getElementById('join-module-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await joinModule();
+      });
+      
+      // Sign attendance form
+      document.getElementById('sign-attendance-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        await signAttendance();
+      });
+      
+      // Logout
+      document.getElementById('logout-btn').addEventListener('click', (e) => {
+        e.preventDefault();
+        sessionStorage.clear();
+        localStorage.clear();
+        window.location.href = 'index.html';
+      });
+    });
+    
+    async function loadProfile() {
+      const token = sessionStorage.getItem('token');
+      try {
+        const response = await fetch('http://localhost:3000/api/student/profile', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        if (data.name) {
+          document.getElementById('welcome-message').textContent = `Welcome, ${data.name}`;
+        }
+      } catch (error) {
+        console.error('Error loading profile:', error);
+      }
+    }
+    
+    async function loadModules() {
+      const token = sessionStorage.getItem('token');
+      try {
+        const response = await fetch('http://localhost:3000/api/student/modules', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        const modules = data.modules || [];
+        
+        const modulesContainer = document.getElementById('modules-container');
+        
+        if (modules.length === 0) {
+          modulesContainer.innerHTML = `
+            <div class="empty-state">
+              <p>You haven't joined any modules yet.</p>
+              <button class="btn btn-primary" onclick="document.getElementById('join-module-btn').click()">Join a Module</button>
+            </div>
+          `;
+          return;
+        }
+        
+        document.getElementById('modules-count').textContent = modules.length;
+        
+        modulesContainer.innerHTML = modules.map(module => {
+          const rate = module.attendance_rate;
+          let rateClass = 'high';
+          if (rate < 50) rateClass = 'low';
+          else if (rate < 75) rateClass = 'medium';
+          
+          return `
+            <div class="module-card">
+              <div class="module-card-header">
+                <h3>${module.module_name}</h3>
+                <span class="module-code">${module.academic_year}</span>
+              </div>
+              <div class="module-card-body">
+                <p><strong>Sessions:</strong> ${module.attended_sessions} / ${module.total_sessions}</p>
+                <p><strong>Attendance Rate:</strong> <span class="attendance-${rateClass}">${rate}%</span></p>
+                <div class="progress-bar">
+                  <div class="progress-fill attendance-${rateClass}" style="width: ${rate}%"></div>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+        
+      } catch (error) {
+        showAlert('Failed to load modules', 'error');
+        console.error('Error:', error);
+      }
+    }
+    
+    async function loadStats() {
+      const token = sessionStorage.getItem('token');
+      try {
+        const response = await fetch('http://localhost:3000/api/student/stats', {
+          headers: { 'Authorization': `Bearer ${token}` }
+        });
+        const data = await response.json();
+        
+        document.getElementById('total-sessions').textContent = data.total_sessions || 0;
+        document.getElementById('attended-sessions').textContent = data.attended_sessions || 0;
+        document.getElementById('attendance-rate').textContent = (data.attendance_rate || 0) + '%';
+        
+        const rate = data.attendance_rate || 0;
+        const rateElement = document.getElementById('attendance-rate');
+        if (rate >= 75) {
+          rateElement.style.color = 'var(--success-color)';
+        } else if (rate >= 50) {
+          rateElement.style.color = '#FFC107';
+        } else {
+          rateElement.style.color = 'var(--error-color)';
+        }
+      } catch (error) {
+        console.error('Error loading stats:', error);
+      }
+    }
+    
+    async function joinModule() {
+      const token = sessionStorage.getItem('token');
+      const inviteCode = document.getElementById('invite-code-input').value.toUpperCase().trim();
+      
+      if (!inviteCode) {
+        showAlert('Please enter an invitation code', 'error');
+        return;
+      }
+      
+      try {
+        // Check if module exists
+        const response = await fetch('http://localhost:3000/api/student/join-module', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ invite_code: inviteCode })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          document.getElementById('join-module-form').style.display = 'none';
+          document.getElementById('joined-module-name').textContent = result.module_name || 'Module';
+          document.getElementById('join-success').style.display = 'block';
+          showAlert('Successfully joined module!', 'success');
+          
+          // Reload data after 2 seconds
+          setTimeout(() => {
+            loadModules();
+            loadStats();
+            document.getElementById('join-module-modal').style.display = 'none';
+          }, 2000);
+        } else {
+          showAlert(result.message || 'Failed to join module', 'error');
+        }
+      } catch (error) {
+        showAlert('Failed to join module', 'error');
+        console.error('Error:', error);
+      }
+    }
+    
+    async function signAttendance() {
+      const token = sessionStorage.getItem('token');
+      const sessionCode = document.getElementById('session-code-input').value.toUpperCase().trim();
+      
+      if (!sessionCode) {
+        showAlert('Please enter a session code', 'error');
+        return;
+      }
+      
+      try {
+        const response = await fetch('http://localhost:3000/api/student/sign-attendance', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ session_code: sessionCode })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+          document.getElementById('sign-attendance-form').style.display = 'none';
+          document.getElementById('attendance-success').style.display = 'block';
+          showAlert('Attendance signed successfully!', 'success');
+          
+          // Reload data after 2 seconds
+          setTimeout(() => {
+            loadModules();
+            loadStats();
+            document.getElementById('sign-attendance-modal').style.display = 'none';
+          }, 2000);
+        } else {
+          showAlert(result.message || 'Failed to sign attendance', 'error');
+        }
+      } catch (error) {
+        showAlert('Failed to sign attendance', 'error');
+        console.error('Error:', error);
+      }
+    }
+  </script>
+</body>
+</html>

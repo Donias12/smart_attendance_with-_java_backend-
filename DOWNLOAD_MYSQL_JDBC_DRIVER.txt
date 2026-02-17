@@ -1,0 +1,21 @@
+IMPORTANT: MySQL JDBC Driver Required!
+==========================================
+
+This file is a placeholder. You need to download the actual MySQL JDBC driver.
+
+FILE NEEDED: mysql-connector-java-8.0.33.jar (approximately 2.4 MB)
+
+QUICK DOWNLOAD:
+https://repo1.maven.org/maven2/com/mysql/mysql-connector-j/8.0.33/mysql-connector-j-8.0.33.jar
+
+INSTRUCTIONS:
+1. Download the JAR file from the link above
+2. Rename it to: mysql-connector-java-8.0.33.jar
+3. Replace this file with the downloaded JAR
+4. The JAR should be in this same location
+
+For detailed instructions, see: DOWNLOAD_JDBC_DRIVER.md
+
+==========================================
+Without this driver, the application will NOT compile!
+==========================================

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Session Code Test</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+      background: #f5f5f5;
+    }
+    .test-box {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    input, select, button {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 20px;
+      background: #e8f5e9;
+      border-radius: 4px;
+      display: none;
+    }
+    .session-code {
+      font-size: 32px;
+      font-weight: bold;
+      font-family: monospace;
+      color: #2e7d32;
+      text-align: center;
+      padding: 20px;
+      background: #c8e6c9;
+      border-radius: 4px;
+      margin: 10px 0;
+    }
+    .error {
+      background: #ffebee;
+      color: #c62828;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+      display: none;
+    }
+    .log {
+      background: #f5f5f5;
+      padding: 10px;
+      border-radius: 4px;
+      margin: 10px 0;
+      font-family: monospace;
+      font-size: 12px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="test-box">
+    <h1>🧪 Session Code Generation Test</h1>
+    
+    <h3>Step 1: Get your token and module ID</h3>
+    <p>1. Login as a lecturer in the main application</p>
+    <p>2. Open browser console (F12) and run: <code>sessionStorage.getItem('token')</code></p>
+    <p>3. Get module ID from your dashboard or database</p>
+    
+    <h3>Step 2: Test Session Generation</h3>
+    <input type="text" id="token" placeholder="Paste your token here">
+    <input type="number" id="moduleId" placeholder="Enter module ID">
+    <select id="duration">
+      <option value="1">1 minute</option>
+      <option value="5">5 minutes</option>
+      <option value="15" selected>15 minutes</option>
+      <option value="30">30 minutes</option>
+      <option value="60">60 minutes</option>
+    </select>
+    
+    <button onclick="testSessionGeneration()">🎯 Generate Session Code</button>
+    
+    <div class="error" id="error"></div>
+    
+    <div class="result" id="result">
+      <h3>✅ Session Code Generated!</h3>
+      <div class="session-code" id="sessionCode">CODE</div>
+      <p><strong>Duration:</strong> <span id="duration-display"></span></p>
+      <p><strong>Expires:</strong> <span id="expires-display"></span></p>
+      <p><strong>Session ID:</strong> <span id="session-id"></span></p>
+    </div>
+    
+    <h3>Console Log:</h3>
+    <div class="log" id="log"></div>
+  </div>
+
+  <script>
+    function log(message) {
+      const logDiv = document.getElementById('log');
+      const timestamp = new Date().toLocaleTimeString();
+      logDiv.innerHTML += `[${timestamp}] ${message}<br>`;
+      logDiv.scrollTop = logDiv.scrollHeight;
+      console.log(message);
+    }
+
+    async function testSessionGeneration() {
+      const token = document.getElementById('token').value.trim();
+      const moduleId = document.getElementById('moduleId').value.trim();
+      const duration = document.getElementById('duration').value;
+      
+      // Clear previous results
+      document.getElementById('error').style.display = 'none';
+      document.getElementById('result').style.display = 'none';
+      document.getElementById('log').innerHTML = '';
+      
+      log('Starting session generation test...');
+      log('Token: ' + (token ? token.substring(0, 10) + '...' : 'MISSING'));
+      log('Module ID: ' + moduleId);
+      log('Duration: ' + duration + ' minutes');
+      
+      if (!token || !moduleId) {
+        showError('Please enter both token and module ID');
+        return;
+      }
+      
+      const data = {
+        module_id: moduleId,
+        duration_minutes: duration
+      };
+      
+      log('Request payload: ' + JSON.stringify(data));
+      
+      try {
+        log('Sending request to API...');
+        
+        const response = await fetch('http://localhost:3000/api/session/generate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(data)
+        });
+        
+        log('Response status: ' + response.status);
+        
+        const result = await response.json();
+        log('Response body: ' + JSON.stringify(result, null, 2));
+        
+        if (response.ok && result.session) {
+          log('✅ SUCCESS!');
+          
+          document.getElementById('sessionCode').textContent = result.session.session_code;
+          document.getElementById('duration-display').textContent = result.session.duration_minutes + ' minutes';
+          document.getElementById('expires-display').textContent = result.session.expires_at;
+          document.getElementById('session-id').textContent = result.session.id;
+          document.getElementById('result').style.display = 'block';
+        } else {
+          log('❌ FAILED: ' + (result.message || 'Unknown error'));
+          showError(result.message || 'Failed to generate session code');
+        }
+      } catch (error) {
+        log('❌ ERROR: ' + error.message);
+        showError('Network error: ' + error.message);
+      }
+    }
+    
+    function showError(message) {
+      const errorDiv = document.getElementById('error');
+      errorDiv.textContent = message;
+      errorDiv.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

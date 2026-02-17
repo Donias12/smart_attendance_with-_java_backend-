@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module Details - Smart Attendance System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .module-detail-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .module-detail-header {
+      background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      color: white;
+      margin-bottom: 2rem;
+    }
+
+    .module-detail-header h1 {
+      margin: 0;
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .module-detail-header p {
+      margin: 0.5rem 0;
+      font-size: 1.1rem;
+      opacity: 0.9;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .detail-card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      border: 1px solid var(--border-color);
+    }
+
+    .detail-card h3 {
+      color: var(--accent-light);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .detail-item {
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-label {
+      color: var(--accent-color);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+    }
+
+    .detail-value {
+      color: var(--text-color);
+      font-size: 1.1rem;
+      word-break: break-all;
+      background: rgba(0, 204, 255, 0.05);
+      padding: 0.75rem;
+      border-radius: 4px;
+      border-left: 3px solid var(--accent-color);
+    }
+
+    .code-display {
+      background: linear-gradient(135deg, rgba(0, 204, 255, 0.1), rgba(0, 153, 204, 0.1));
+      padding: 1.25rem;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      font-size: 1.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.75rem;
+      border: 2px solid var(--accent-color);
+      color: var(--accent-light);
+    }
+
+    .code-value {
+      color: var(--accent-light);
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .copy-btn {
+      background: var(--accent-color);
+      color: black;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 204, 255, 0.3);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat-box {
+      background: linear-gradient(135deg, var(--accent-color), var(--accent-dark));
+      padding: 1.5rem;
+      border-radius: var(--border-radius);
+      color: white;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: bold;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    .btn-primary {
+      background: var(--accent-color);
+      color: black;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 1px solid var(--border-color);
+    }
+
+    .btn-secondary:hover {
+      background: var(--card-bg-hover);
+      border-color: var(--accent-color);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 1rem;
+      color: var(--accent-color);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .back-link:hover {
+      color: var(--accent-light);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      color: var(--accent-light);
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid var(--accent-color);
+      padding-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .students-list {
+      background: var(--card-bg);
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border-color);
+    }
+
+    .students-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .students-table thead {
+      background: var(--card-bg-hover);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .students-table th,
+    .students-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border-color);
+      color: var(--text-color);
+    }
+
+    .students-table th {
+      color: var(--accent-light);
+      font-weight: 600;
+      background: linear-gradient(135deg, rgba(0, 204, 255, 0.1), rgba(0, 153, 204, 0.05));
+    }
+
+    .students-table tr:hover {
+      background: var(--card-bg-hover);
+    }
+
+    .no-data {
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    .session-code-section {
+      background: linear-gradient(135deg, rgba(77, 255, 136, 0.1), rgba(77, 255, 136, 0.05));
+      padding: 2rem;
+      border-radius: var(--border-radius);
+      border: 2px solid var(--success);
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    .session-code-section h3 {
+      color: var(--success);
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+
+    .session-code-section p {
+      color: var(--text-color);
+      margin-bottom: 1rem;
+    }
+
+    .session-code-display {
+      background: linear-gradient(135deg, rgba(77, 255, 136, 0.15), rgba(77, 255, 136, 0.05));
+      padding: 1.25rem;
+      border-radius: 6px;
+      font-family: 'Courier New', monospace;
+      font-weight: bold;
+      font-size: 1.3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 2px solid var(--success);
+      color: var(--success);
+      margin-bottom: 1rem;
+    }
+
+    .copy-session-btn {
+      background: var(--success);
+      color: black;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .copy-session-btn:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(77, 255, 136, 0.3);
+    }
+
+    .expiration-info {
+      background: rgba(255, 204, 0, 0.1);
+      border-left: 3px solid var(--warning);
+      padding: 0.75rem;
+      margin-bottom: 1rem;
+      border-radius: 4px;
+      color: var(--text-color);
+      font-size: 0.95rem;
+    }
+
+    .generate-session-form {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: flex-end;
+    }
+
+    .form-group-inline {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .form-group-inline label {
+      color: var(--text-color);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group-inline input {
+      width: 100%;
+      padding: 0.6rem;
+      background: var(--card-bg-hover);
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      color: var(--text-color);
+      font-size: 1rem;
+    }
+
+    .form-group-inline input:focus {
+      outline: none;
+      border-color: var(--accent-color);
+      box-shadow: 0 0 0 2px rgba(0, 204, 255, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .module-detail-header h1 {
+        font-size: 1.8rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-text">new_attendance</span>
+      </div>
+      <nav class="nav">
+        <ul>
+          <li><a href="lecturer-dashboard.html">Dashboard</a></li>
+          <li><a href="#" id="logout-link">Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="main">
+      <div class="module-detail-container">
+        <a href="lecturer-dashboard.html" class="back-link">← Back to Dashboard</a>
+
+        <div class="module-detail-header">
+          <h1 id="module-name">Loading...</h1>
+          <p id="module-year">Academic Year: Loading...</p>
+          <p id="module-capacity">Capacity: Loading...</p>
+        </div>
+
+        <div class="stats-grid" id="stats-grid">
+          <div class="stat-box">
+            <div class="stat-number" id="student-count">0</div>
+            <div class="stat-label">Students Enrolled</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" id="session-count">0</div>
+            <div class="stat-label">Sessions Created</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-number" id="attendance-avg">-</div>
+            <div class="stat-label">Avg Attendance</div>
+          </div>
+        </div>
+
+        <div class="detail-grid">
+          <div class="detail-card">
+            <h3>Module Information</h3>
+            <div class="detail-item">
+              <div class="detail-label">Module Name</div>
+              <div class="detail-value" id="info-module-name">-</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Academic Year</div>
+              <div class="detail-value" id="info-academic-year">-</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Maximum Students</div>
+              <div class="detail-value" id="info-max-students">-</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Created On</div>
+              <div class="detail-value" id="info-created-at">-</div>
+            </div>
+          </div>
+
+          <div class="detail-card">
+            <h3>📋 Module Enrollment Code</h3>
+            <p style="color: var(--text-color); margin-bottom: 1rem;">Share this permanent code with students so they can register and join your module.</p>
+            <div class="code-display">
+              <span class="code-value" id="invite-code">LOADING</span>
+              <button class="copy-btn" onclick="copyInviteCode()">Copy Code</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn btn-primary" id="view-attendance-btn">📊 Attendance Report</button>
+          <button class="btn btn-primary" id="generate-session-btn">🔐 Generate Session Code</button>
+          <button class="btn btn-secondary" id="export-btn">📥 Export Data</button>
+        </div>
+
+        <h2 class="section-title">👥 Enrolled Students</h2>
+        <div class="students-list">
+          <table class="students-table" id="students-table">
+            <thead>
+              <tr>
+                <th>Registration Number</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Attendance Rate</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody">
+              <tr>
+                <td colspan="4" class="no-data">Loading students...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-content">
+        <p>&copy; 2025 Smart Attendance System. All rights reserved.</p>
+      </div>
+    </footer>
+  </div>
+
+  <script src="scripts.js"></script>
+  <script>
+    let currentModuleId = null;
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const token = sessionStorage.getItem('token');
+      if (!token) {
+        window.location.href = 'lecturer-login.html';
+        return;
+      }
+
+      // Get module ID from URL parameters
+      const params = new URLSearchParams(window.location.search);
+      currentModuleId = params.get('id');
+
+      if (!currentModuleId) {
+        window.location.href = 'lecturer-dashboard.html';
+        return;
+      }
+
+      // Load module details
+      await loadModuleDetails();
+      await loadStudents();
+
+      // Setup event listeners
+      document.getElementById('logout-link').addEventListener('click', (e) => {
+        e.preventDefault();
+        sessionStorage.removeItem('token');
+        sessionStorage.removeItem('userType');
+        window.location.href = 'index.html';
+      });
+
+      document.getElementById('view-attendance-btn').addEventListener('click', () => {
+        alert('Attendance report feature coming soon!');
+      });
+
+      document.getElementById('generate-session-btn').addEventListener('click', () => {
+        const expirationMinutes = prompt('Enter session duration in minutes (5-240):', '30');
+        if (expirationMinutes) {
+          generateNewSession(parseInt(expirationMinutes));
+        }
+      });
+
+      document.getElementById('export-btn').addEventListener('click', () => {
+        alert('Data export feature coming soon!');
+      });
+    });
+
+    async function loadModuleDetails() {
+      const token = sessionStorage.getItem('token');
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/module/details/${currentModuleId}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to load module details');
+        }
+
+        const data = await response.json();
+        const module = data;
+
+        // Update header
+        document.getElementById('module-name').textContent = module.module_name;
+        document.getElementById('module-year').textContent = `Academic Year: ${module.academic_year}`;
+        document.getElementById('module-capacity').textContent = `Capacity: ${module.student_count}/${module.max_students}`;
+
+        // Update stats
+        document.getElementById('student-count').textContent = module.student_count;
+        document.getElementById('session-count').textContent = module.session_count;
+
+        // Update info
+        document.getElementById('info-module-name').textContent = module.module_name;
+        document.getElementById('info-academic-year').textContent = module.academic_year;
+        document.getElementById('info-max-students').textContent = module.max_students;
+        document.getElementById('info-created-at').textContent = new Date(module.created_at).toLocaleDateString();
+
+        // Update invite code
+        document.getElementById('invite-code').textContent = module.invite_code;
+      } catch (error) {
+        console.error('Error loading module details:', error);
+        alert('Failed to load module details. Please try again.');
+        window.location.href = 'lecturer-dashboard.html';
+      }
+    }
+
+    async function loadStudents() {
+      const token = sessionStorage.getItem('token');
+
+      try {
+        const response = await fetch(`http://localhost:3000/api/module/statistics?module_id=${currentModuleId}`, {
+          headers: {
+            'Authorization': `Bearer ${token}`
+          }
+        });
+
+        if (!response.ok) {
+          throw new Error('Failed to load students');
+        }
+
+        const data = await response.json();
+        const stats = data.statistics || {};
+        const students = stats.all_students || [];
+
+        const tbody = document.getElementById('students-tbody');
+
+        if (students.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" class="no-data">No students enrolled yet</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = students.map(student => `
+          <tr>
+            <td>${student.reg_number}</td>
+            <td>${student.name}</td>
+            <td>${student.email || '-'}</td>
+            <td>${student.attendance_rate}%</td>
+          </tr>
+        `).join('');
+
+        // Calculate average attendance
+        if (students.length > 0) {
+          const avgAttendance = Math.round(
+            students.reduce((sum, s) => sum + s.attendance_rate, 0) / students.length
+          );
+          document.getElementById('attendance-avg').textContent = avgAttendance + '%';
+        }
+      } catch (error) {
+        console.error('Error loading students:', error);
+        document.getElementById('students-tbody').innerHTML = 
+          '<tr><td colspan="4" class="no-data">Failed to load students</td></tr>';
+      }
+    }
+
+    function copyInviteCode() {
+      const inviteCode = document.getElementById('invite-code').textContent;
+      navigator.clipboard.writeText(inviteCode).then(() => {
+        alert('Module enrollment code copied to clipboard!');
+      }).catch(() => {
+        alert('Failed to copy module enrollment code');
+      });
+    }
+
+    async function generateNewSession(expirationMinutes) {
+      const token = sessionStorage.getItem('token');
+
+      if (expirationMinutes < 5 || expirationMinutes > 240) {
+        alert('Duration must be between 5 and 240 minutes');
+        return;
+      }
+
+      try {
+        const response = await fetch('http://localhost:3000/api/module/generate-session', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            module_id: currentModuleId,
+            expiration_minutes: expirationMinutes
+          })
+        });
+
+        if (!response.ok) {
+          const data = await response.json();
+          alert(data.message || 'Failed to generate session code');
+          return;
+        }
+
+        const data = await response.json();
+        const session = data.session;
+
+        // Show success message with the session code
+        alert(`Session Code Generated!\n\n${session.session_code}\n\nExpires at: ${new Date(session.expires_at).toLocaleString()}`);
+      } catch (error) {
+        console.error('Error generating session:', error);
+        alert('Failed to generate session code. Please try again.');
+      }
+    }
+  </script>
+</body>
+</html>
